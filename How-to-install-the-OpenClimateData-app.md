@@ -13,12 +13,6 @@ sudo apt-get install -f
 sudo apt-get install libnetcdf-dev
 sudo apt-get install liblapack-dev
 ```
-If everything worked, you should be able to run the app in a test-mode by typing:
-```r
-./launch.sh
-```
-
-
 
 Then to set up on the local machine, try:
 
@@ -26,6 +20,9 @@ Then to set up on the local machine, try:
 OpenClimateData/set-up.sh
 ```
 
-
+If everything worked, you should be able to run the app in a test-mode by typing:
+```r
+./launch.sh
+```
 
 
