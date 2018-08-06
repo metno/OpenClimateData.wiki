@@ -3,3 +3,4 @@ This app can be installed on a local machine or a R shiny-server so that it gene
 To install: ```r2
 git clone https://github.com/metno/OpenClimateData.git
 ```
+
