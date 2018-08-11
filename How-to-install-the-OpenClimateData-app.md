@@ -20,7 +20,7 @@ Then to set up on the local machine, try:
 OpenClimateData/set-up.sh
 ```
 
-Notice that the app is set up to allow google analytics to keeps statistics of the visits to the app if it's run on a server. This is done in the file `ui.R`, and needs to be changed if run through a web-site (for help on setting up the app on a shiny-server, see).
+Notice that the app is set up to allow google analytics to keeps statistics of the visits to the app if it's run on a server. This is done in the file `ui.R`, and needs to be changed if run through a web-site (for help on setting up the app on a shiny-server, see [tips on setting up a shiny-server](https://github.com/metno/OpenClimateData/wiki/Setting-up-a-shiny-server)).
 
 If everything worked, you should be able to run the app in a test-mode by typing:
 ```r
