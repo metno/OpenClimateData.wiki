@@ -1,5 +1,5 @@
 # Welcome
-Welcome to the OpenClimateData wiki! These pages will hopefully explain what the prototype OpenClimateData application is about and help you to install it on your local computer. 
+Welcome to the OpenClimateDataPrototype wiki! These pages will hopefully explain what the prototype Prototypeapplication is about and help you to install it on your local computer. One example of the app can be found at this [link](http://157.249.178.55:3838/OpenClimateDataPrototype/).
 
 # Principle
 This prototype lets you explore climate data from station records. It starts with an overview of the data and lets you then zoom into location of interest and presents you with a time series. It is designed to be flexible so that it can be applied to anywhere  in the world - based on whatever data file is provided. It tries to be smart so that it extracts information required for the operation from the netCDF files. It is designed to be fast by only extracting the data it needs at any time (summary statistics, metadata or a chosen time series) from a local netCDF-file (making use of the direct access functionality). The use of local netCDF files also seperates the app from the database, which may be beneficial security-wise. The prototype can run on a local computer or as a web-based service.
