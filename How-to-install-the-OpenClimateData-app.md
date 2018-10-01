@@ -14,8 +14,6 @@ sudo apt-get install libnetcdf-dev
 sudo apt-get install liblapack-dev
 ```
 
-A [demo video](https://youtu.be/RHwznAzMp1g) is available at YouTube (Linux)
-
 Then to set up on the local machine, try:
 
 ```r
@@ -29,4 +27,4 @@ If everything worked, you should be able to run the app in a test-mode by typing
 ./launch.sh
 ```
 
-
+A [demo video](https://youtu.be/RHwznAzMp1g) providing a screencast of the process is available at YouTube (Linux)
