@@ -14,6 +14,8 @@ sudo apt-get install libnetcdf-dev
 sudo apt-get install liblapack-dev
 ```
 
+A [demo video](https://youtu.be/RHwznAzMp1g) is available at YouTube (Linux)
+
 Then to set up on the local machine, try:
 
 ```r
