@@ -8,3 +8,5 @@ sudo ./OpenClimateData/set-up.sh
 ```
 
 In addition, there are further steps needed to set up SSL-certificate, i.e. giving thr IP-address a name within [DNS](https://en.wikipedia.org/wiki/Domain_Name_System) protocol.
+
+More help on setting up shiny servers are provided [here](https://docs.rstudio.com/shiny-server).
