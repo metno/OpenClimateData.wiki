@@ -1,5 +1,5 @@
 # Get the code
-You can also run this lap locally with your own data and on a Windows machine or a Mac. To do so, you need to download the code (either clone with git or download the zipped code and then unzip it).
+You can also run this lap locally with your own data and on a Windows machine or a Mac. To do so, you need to [download the code](https://github.com/metno/OpenClimateData) (either clone with git or download the zipped code and then unzip it).
 
 # Set up the app locally
 When you have generated the folder with the R-scripts, you can use R-studio to open `OpenClimateData/global.R`. If R-studio now gives you the option `Run App` above the window with the R-code, then it should work: run the app.
