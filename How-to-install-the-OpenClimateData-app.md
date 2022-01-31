@@ -30,7 +30,7 @@ If everything worked, you should be able to run the app in a test-mode by typing
 
 A [demo video](https://youtu.be/RHwznAzMp1g) providing a screencast of the process is available at YouTube (Linux)
 
-# How to set up the app together with a shiny server:
+# How to set up the app together with a shiny server (Ubuntu):
 
 The set-up should now be simplified through one script.  
 
