@@ -5,6 +5,9 @@ To install:
 ```r
 git clone https://github.com/metno/OpenClimateData.git
 ```
+
+You can now use the app if you have R-studio installed (e.g. on Windows or Mac) and open either `global.R`, `ui.R` or `server.R` in the main directory `OpenClimateData` by running the app in R-studio. It's also possible to add your own data by adding netCDF files with station data in `OpenClimateData/data` with a similar structure and format as the sample data already provided. This may require running R-scripts similar to those as those provided in the folder called `updatestations`.
+
 ## Linux (Ubuntu): 
 
 You may have to install some libraries before you can set up this app:
