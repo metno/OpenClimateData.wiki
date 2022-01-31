@@ -1,4 +1,4 @@
-This app can be installed on a local machine (Linux) or a R shiny-server so that it generates a web solution to present climate station data. 
+This app can be installed on a local machine (Linux) or a R shiny-server so that it generates a web solution to present climate station data. It may also be installed on a Windows machine and a Mac, and the easiest way to do so is via GitHub (see [Installin Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) on Windows)
 
 To install: 
 
@@ -28,3 +28,18 @@ If everything worked, you should be able to run the app in a test-mode by typing
 ```
 
 A [demo video](https://youtu.be/RHwznAzMp1g) providing a screencast of the process is available at YouTube (Linux)
+
+# How to set up the app together with a shiny server:
+
+The set-up should now be simplified through one script.  
+
+These are the command lines needed to set up the OpenClimateDataPrototype with a shiny-server on Ubuntu: 
+
+```r2
+git clone https://github.com/metno/OpenClimateData.git
+sudo ./OpenClimateData/set-up.sh
+```
+
+In addition, there are further steps needed to set up SSL-certificate, i.e. giving thr IP-address a name within [DNS](https://en.wikipedia.org/wiki/Domain_Name_System) protocol.
+
+More help on setting up shiny servers are provided [here](https://docs.rstudio.com/shiny-server).
