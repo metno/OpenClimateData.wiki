@@ -14,7 +14,7 @@ You can now use the app if you have R-studio installed (e.g. on Windows or Mac) 
 > write2ncdf4(X,file=<filename>)
 ```
 
-Here '<...>' means that you replace it with an actual file name such as "myfilename". The filenames of netCDF files have the suffix '.nc' and the app uses a strict name convention: '<element>.<source>.nc'. Element is in the set ['t2m' ,tmax', 'tmin', 'precip', 'sd', 'pp', 'fx', 'fg', 'dd'], and this set is defined in `global.R` (it's fairly straight-forward to add your own elements here). Likewise, the source is predefined: ['Africa', 'ecad', 'Australia', 'Asia', 'LatinAmerica', 'USA', 'Pacific', 'metnod',' 'eustance']. 
+Here '<...>' means that you replace it with an actual file name such as "myfilename". The filenames of netCDF files have the suffix '.nc' and the app uses a strict name convention: `<element>.<source>.nc`. Element is in the set ['t2m' ,tmax', 'tmin', 'precip', 'sd', 'pp', 'fx', 'fg', 'dd'], and this set is defined in `global.R` (it's fairly straight-forward to add your own elements here). Likewise, the source is predefined: ['Africa', 'ecad', 'Australia', 'Asia', 'LatinAmerica', 'USA', 'Pacific', 'metnod',' 'eustance']. 
 
 ## Linux (Ubuntu): 
 
