@@ -6,7 +6,15 @@ To install:
 git clone https://github.com/metno/OpenClimateData.git
 ```
 
-You can now use the app if you have R-studio installed (e.g. on Windows or Mac) and open either `global.R`, `ui.R` or `server.R` in the main directory `OpenClimateData` by running the app in R-studio. It's also possible to add your own data by adding netCDF files with station data in `OpenClimateData/data` with a similar structure and format as the sample data already provided. This may require running R-scripts similar to those as those provided in the folder called `updatestations`.
+You can now use the app if you have R-studio installed (e.g. on Windows or Mac) and open either `global.R`, `ui.R` or `server.R` in the main directory `OpenClimateData` by running the app in R-studio. It's also possible to add your own data by adding netCDF files with station data in `OpenClimateData/data` with a similar structure and format as the sample data already provided. This may require some lines of R-code and the [R-package `esd`](https://github.com/metno/esd):
+
+```r
+> library(esd)
+> X <- read.table(<datafile>)
+> write2ncdf4(X,file=<filename>)
+```
+
+Here '<...>' means that you replace it with an actual file name such as "myfilename". The filenames of netCDF files have the suffix '.nc' and the app uses a strict name convention: '<element>.<source>.nc'. Element is in the set ['t2m' ,tmax', 'tmin', 'precip', 'sd', 'pp', 'fx', 'fg', 'dd'], and this set is defined in `global.R` (it's fairly straight-forward to add your own elements here). Likewise, the source is predefined: ['Africa', 'ecad', 'Australia', 'Asia', 'LatinAmerica', 'USA', 'Pacific', 'metnod',' 'eustance']. 
 
 ## Linux (Ubuntu): 
 
