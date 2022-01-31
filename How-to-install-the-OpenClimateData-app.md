@@ -1,4 +1,4 @@
-This app can be installed on a local machine (Linux) or a R shiny-server so that it generates a web solution to present climate station data. It may also be installed on a Windows machine and a Mac, and the easiest way to do so is via GitHub (see [Installin Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) on Windows)
+This app can be installed on a local machine (Linux) or a R shiny-server so that it generates a web solution to present climate station data. It may also be installed on a Windows machine and a Mac, and the easiest way to do so is via GitHub (see [how to install Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) on Windows)
 
 To install: 
 
