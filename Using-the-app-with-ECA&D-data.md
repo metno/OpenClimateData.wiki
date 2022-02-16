@@ -3,7 +3,6 @@ Once the app is installed, it can be used to present daily data and from the ECA
 Once the inefficient and cumbersome ASCII files with are in place, then you can use the following R-script to save the data either as an R-binary or a netCDF file. The OpenClimateData prototype uses these netCDF files to present the data - it will work in a plug-and-play manner if they are copied into `OpenClimateData/data`subfolder.
 
 ```r2
-
 ## Convert ECAD ASCII station data to netCDF
 ## @RasmusBenestad, 2021-10-15
 
@@ -59,9 +58,8 @@ for (ele in eles) {
   fname <- paste(param,'ecad','ncx',sep='.')
   cntrs <- rownames(table(meta$CN))
   cntrs <- cntrs[nchar(cntrs)==2]
-  ## Save the data in a country-wise order
-  srt <- order(meta$CN)
-  meta <- meta[srt,]
+  ## Replace bad character "'" that trips up the processing
+  locs <- trimws(gsub("'","",meta$SOUNAME))
   ## Tidy up - remove som bad entries without a country
   good <- (nchar(meta$CN)==2)
   meta <- meta[good,]
@@ -83,9 +81,9 @@ for (ele in eles) {
       if (sum(is.element(param,c('cc','hu','qq','sd')))>0) scale <- 1
       x <- x*scale
       lon <- deg2num(meta$LON[is]); lat <- deg2num(meta$LAT[is]); alt <- meta$HGHT[is]
-      print(paste(round(100*is/n),'% - ',fname,trimws(meta$SOUNAME[is]),ISO03$country[is.element(ISO03$alpha.2.code,meta$CN[is])],paste(range(year((x))),collapse='-'),
+      print(paste(round(100*is/n),'% - ',fname,locs[is],ISO03$country[is.element(ISO03$alpha.2.code,meta$CN[is])],paste(range(year((x))),collapse='-'),
                   round(lon,3),round(lat,3),alt))
-      y <- as.station(x,param=variable,unit=unit,loc=trimws(meta$SOUNAME[is]),lon=lon,lat=lat,alt=alt,stid=stid,
+      y <- as.station(x,param=variable,unit=unit,loc=locs[is],lon=lon,lat=lat,alt=alt,stid=stid,
                       cntr=ISO03$country[is.element(ISO03$alpha.2.code,meta$CN[is])],longname=lname,
                       ref='Klein Tank, A.M.G. and Coauthors, 2002. Daily dataset of 20th-century surface air temperature and precipitation series for the European Climate Assessment. Int. J. of Climatol., 22, 1441-1453.',
                       info='EUROPEAN CLIMATE ASSESSMENT & DATASET (ECA&D)',
@@ -101,6 +99,6 @@ for (ele in eles) {
   Y <- subset(Y,it=c(1900,2021))
   print(paste('Save data as netCDF',format(object.size(Y),units='Mb')))
   write2ncdf4(Y,file=paste0(variable,'.ecad.nc'))
-  print(mem_change(rm('Y'))); rm('Y'); gc(reset=TRUE)
+  print(mem_change(rm('Y'))); rm('Y'); gc(reset=TRUE) 
 }
 ```
