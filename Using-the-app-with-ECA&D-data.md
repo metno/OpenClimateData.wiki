@@ -63,7 +63,7 @@ for (ele in eles) {
   meta <- meta[good,]
   print(table(meta$CN))
   #if (file.exists(fname)) file.remove(fname)
-Y <- NULL
+  Y <- NULL
   for (cntr in cntrs) {
     print(cntr)
     for (is in 1:length(meta$SOUID)) {
