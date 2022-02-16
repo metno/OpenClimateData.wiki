@@ -39,8 +39,6 @@ setwd('/lustre/storeB/project/ECAD')
 eles <- list.files(path='/lustre/storeB/project/ECAD',pattern='ECA_nonblend_')
 print(eles)
 
-Y <- NULL
-
 for (ele in eles) {
   staid <- read.table(paste(path,ele,'stations.txt',sep='/'),skip=17,sep=',',header=TRUE)
   souid <- read.table(paste(path,ele,'sources.txt',sep='/'),skip=22,sep=',',header=TRUE)
@@ -65,6 +63,7 @@ for (ele in eles) {
   meta <- meta[good,]
   print(table(meta$CN))
   #if (file.exists(fname)) file.remove(fname)
+Y <- NULL
   for (cntr in cntrs) {
     print(cntr)
     for (is in 1:length(meta$SOUID)) {
