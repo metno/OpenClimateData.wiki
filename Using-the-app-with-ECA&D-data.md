@@ -3,10 +3,15 @@ Once the app is installed, it can be used to present daily data and from the ECA
 Once the inefficient and cumbersome ASCII files with are in place, then you can use the following R-script to save the data either as an R-binary or a netCDF file. The OpenClimateData prototype uses these netCDF files to present the data - it will work in a plug-and-play manner if they are copied into `OpenClimateData/data`subfolder.
 
 ```r2
+## This R-script convert ECAD ASCII station data to netCDF
+## @RasmusBenestad, 2022-02-17
 
-## Convert ECAD ASCII station data to netCDF
-## @RasmusBenestad, 2021-10-15
-
+## The esd-package is available from https://github.com/metno/esd
+library(esd)
+## R-package that contains IS03 land codes:
+library(rworldmap)
+data(ISO03)
+## R-package for dealing with memory usage:
 library(pryr)
 ## Clear memory
 mem_change(rm(list=ls()))
@@ -14,6 +19,7 @@ rm(list=ls())
 gc(reset=TRUE)
 mem_used()
 
+## Function that translates DD:MM:SS into degrees with decimals
 deg2num <- function(x) {
   if (nchar(x)==9) {
     deg <- as.numeric(substr(x,2,3))
@@ -29,6 +35,7 @@ deg2num <- function(x) {
   return(num)
 }
 
+## Function that attempts to deal with multicharacters
 rmmultibytechars <- function(x) {
   ## https://en.wikipedia.org/wiki/ISO/IEC_8859-15
   ## UNICODE UTF-16
@@ -37,11 +44,7 @@ rmmultibytechars <- function(x) {
   return(x)
 }
 
-library(esd)
-library(rworldmap)
-data(ISO03)
-
-path <- '/lustre/storeB/project/ECAD'
+path <- '~/data/ECAD'
 setwd('~/R')
 eles <- list.files(path='/lustre/storeB/project/ECAD',pattern='ECA_nonblend_')
 print(eles)
@@ -123,6 +126,7 @@ for (ele in eles) {
   if (file.exists(paste0(variable,'.ecad.nc'))) file.remove(paste0(variable,'.ecad.nc'))
   Y <- subset(Y,it=c(1900,2021))
   print(paste('Save data as netCDF',format(object.size(Y),units='Mb')))
+  attr(Y,'info') <- readLines('ecad2nc4.R')
   write2ncdf4(Y,file=paste0(variable,'.ecad.nc'))
   print(mem_change(rm('Y'))); rm('Y'); gc(reset=TRUE)
   
