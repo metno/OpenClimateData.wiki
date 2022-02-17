@@ -6,12 +6,11 @@ Once the inefficient and cumbersome ASCII files with are in place, then you can 
 ## This R-script convert ECAD ASCII station data to netCDF
 ## @RasmusBenestad, 2022-02-17
 
+## R-package for dealing with memory usage:
+library(pryr)
 rm(list=ls())
 gc(reset=TRUE)
 mem_used()
-
-## R-package for dealing with memory usage:
-library(pryr)
 ## Clear memory
 mem_change(rm(list=ls()))
 ## The esd-package is available from https://github.com/metno/esd
