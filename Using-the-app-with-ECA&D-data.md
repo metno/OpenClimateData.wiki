@@ -3,6 +3,7 @@ Once the app is installed, it can be used to present daily data and from the ECA
 Once the inefficient and cumbersome ASCII files with are in place, then you can use the following R-script to save the data either as an R-binary or a netCDF file. The OpenClimateData prototype uses these netCDF files to present the data - it will work in a plug-and-play manner if they are copied into `OpenClimateData/data`subfolder.
 
 ```r2
+
 ## Convert ECAD ASCII station data to netCDF
 ## @RasmusBenestad, 2021-10-15
 
@@ -28,7 +29,13 @@ deg2num <- function(x) {
   return(num)
 }
 
-
+rmmultibytechars <- function(x) {
+  ## https://en.wikipedia.org/wiki/ISO/IEC_8859-15
+  ## UNICODE UTF-16
+  #gsub('\u0022', " ", x, fixed = TRUE)
+  x <- iconv(x,"latin1","UTF-8")
+  return(x)
+}
 
 library(esd)
 library(rworldmap)
@@ -40,8 +47,26 @@ eles <- list.files(path='/lustre/storeB/project/ECAD',pattern='ECA_nonblend_')
 print(eles)
 
 for (ele in eles) {
-  staid <- read.table(paste(path,ele,'stations.txt',sep='/'),skip=17,sep=',',header=TRUE)
-  souid <- read.table(paste(path,ele,'sources.txt',sep='/'),skip=22,sep=',',header=TRUE)
+  ## Old file
+  #staid <- read.table(paste(path,ele,'stations.txt',sep='/'),skip=17,sep=',',header=TRUE, quote='"')
+  ## Read in the text and check it to remove irregularities and problem of incomplete records before
+  ## reading the data as a table: "UTF-8-BOM"
+  checktext <- rmmultibytechars(readLines(paste(path,ele,'sources.txt',sep='/'),encoding="latin1"))
+  print(table(Encoding(checktext)))
+  print(table(nchar(checktext)))
+  hl <- grep('SOUID,SOUNAME',checktext)
+  header <- checktext[1:(hl-1)]
+  ## Drop the header
+  checktext <- checktext[hl:length(checktext)]
+  ## check number of columns in the files -separated by commas
+  icoms <- gregexpr(',',checktext)
+  ncols <- length(icoms[[1]])
+  icols <- unlist(lapply(icoms,length))
+  print(table(icols))
+  checktext <- checktext[icols==ncols]
+  ## Generate a temporary clean file of the ECA&D metadata:
+  writeLines(checktext,con='meta.txt')
+  souid <- read.table('meta.txt',sep=',',header=TRUE, quote='"')
   
   meta <- souid
   n <- length(meta$SOUID)
@@ -99,6 +124,7 @@ for (ele in eles) {
   Y <- subset(Y,it=c(1900,2021))
   print(paste('Save data as netCDF',format(object.size(Y),units='Mb')))
   write2ncdf4(Y,file=paste0(variable,'.ecad.nc'))
-  print(mem_change(rm('Y'))); rm('Y'); gc(reset=TRUE) 
+  print(mem_change(rm('Y'))); rm('Y'); gc(reset=TRUE)
+  
 }
 ```
