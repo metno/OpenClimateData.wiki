@@ -19,3 +19,5 @@ The engine behind the app is the R-package called `esd` which is available from 
 The prototype is made up of a code part (set-up: global.R; user interface: ui.R; and processing: server.R), a data part, and scripts (*.sh) to update the data and do some house keeping.
 
 Some extra work needs to be done to make this app working with various databases. All that is needed is to read the data from the database into the R environment and use `esd` to save these in the netCDF format (a hybrid CF convention with some extra summary statistics) in the local data folder. This can be set up as a crontab job so that the data is up-to-date on a daily basis. 
+### Security
+See [Mastering shiny](https://mastering-shiny.org/scaling-security.html).
