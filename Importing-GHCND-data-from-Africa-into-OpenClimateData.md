@@ -80,3 +80,13 @@ attr(tmin,'variable') <- 'tmin'
 attr(tmin,'longname') <- 'daily_minimum_temperature'
 write2ncdf4(tmin,file='tmin.Africa-GHCND.nc')
 ```
+
+Once the data is saved in netCDF files, you must copy them into the data folder of the app, e.g. (example made for Linux):
+```r2
+## Move the files to the app's data folder:
+mv t2m.Africa-GHCND.nc tmax.Africa-GHCND.nc tmin.Africa-GHCND.nc ~/OpenClimateData/data/.
+## Launch the app (need to find the right files within the app settings):
+~/OpenClimateData/launch.sh
+```
+
+
